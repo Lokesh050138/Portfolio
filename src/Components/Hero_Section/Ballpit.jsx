@@ -334,7 +334,33 @@ function L() {
 
 function TouchStart(e) {
     if (e.touches.length > 0) {
-        e.preventDefault();
+        function TouchStart(e) {
+    if (!e.touches.length) return;
+
+    const touch = e.touches[0];
+    A.x = touch.clientX;
+    A.y = touch.clientY;
+
+    for (const [elem, t] of b) {
+        const rect = elem.getBoundingClientRect();
+
+        if (D(rect)) {
+            // ✅ ONLY NOW prevent scroll
+            e.preventDefault();
+
+            t.touching = true;
+            P(t, rect);
+
+            if (!t.hover) {
+                t.hover = true;
+                t.onEnter(t);
+            }
+
+            t.onMove(t);
+        }
+    }
+}
+
         A.x = e.touches[0].clientX;
         A.y = e.touches[0].clientY;
 
@@ -355,7 +381,33 @@ function TouchStart(e) {
 
 function TouchMove(e) {
     if (e.touches.length > 0) {
-        e.preventDefault();
+        function TouchMove(e) {
+    if (!e.touches.length) return;
+
+    const touch = e.touches[0];
+    A.x = touch.clientX;
+    A.y = touch.clientY;
+
+    for (const [elem, t] of b) {
+        const rect = elem.getBoundingClientRect();
+
+        if (D(rect)) {
+            // ✅ ONLY when finger is over canvas
+            e.preventDefault();
+
+            P(t, rect);
+
+            if (!t.hover) {
+                t.hover = true;
+                t.touching = true;
+                t.onEnter(t);
+            }
+
+            t.onMove(t);
+        }
+    }
+}
+
         A.x = e.touches[0].clientX;
         A.y = e.touches[0].clientY;
 
@@ -690,7 +742,7 @@ function createBallpit(e, t = {}) {
     const r = new a();
     let c = false;
 
-    e.style.touchAction = 'none';
+    e.style.touchAction = 'manipulation';
     e.style.userSelect = 'none';
     e.style.webkitUserSelect = 'none';
 

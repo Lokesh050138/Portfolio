@@ -14,7 +14,7 @@ const NavBar = () => {
   const [openDropdown, setOpenDropdown] = useState(null); // "profile" | "language" | null
 
   return (
-    <header className="w-full fixed top-0 left-0 bg-white/10 dark:bg-black/80 backdrop-blur-md dark:text-white shadow-md z-50 transition-colors duration-500">
+    <header className="w-full fixed top-0 left-0 bg-white/10 dark:bg-black/80 backdrop-blur-md dark:text-white shadow-md z-90 transition-colors duration-500">
       <div className="max-w-7xl mx-auto flex items-center justify-between p-4">
         {/* Left */}
         <div className="flex items-center gap-4">
